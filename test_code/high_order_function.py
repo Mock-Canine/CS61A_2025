@@ -1,4 +1,5 @@
 from math import sqrt, pow
+from operator import add
 """Function as arguments"""
 def summation(n, term):
     """General method for summation"""
@@ -160,3 +161,116 @@ def compose1(f, g):
 
 f = compose1(lambda x: x * x, lambda y: y + 1)
 result = f(12)
+
+curry2 = lambda f: lambda x: lambda y: f(x, y)
+add_result = curry2(add)(3)(2)
+
+"""Mid term review"""
+def delay(arg):
+    """Note that arg can be number or FUNCTION"""
+    print('delayed')
+    def g():
+        return arg
+    return g
+
+"""May be output in the interactive session...
+
+delayed
+delayed
+6
+
+yes! and 6 will not printed if we do not use the interactive session
+"""
+delay(delay)()(6)()
+
+"""
+
+delayed
+4
+None
+"""
+print(delay(print)()(4))
+
+"""Identity function"""
+def pirate(arggg):
+    """Note that arggg of pirate is dark all the time, the arggg
+    in the plunder frame is the first frame arggg can be found when
+    plunder function is called, so the arggg of pirate is useless"""
+    print('matey')
+    def plunder(arggg):
+        return arggg
+    return plunder
+
+"""Horse mask"""
+def horse(mask):
+    horse = mask
+    def mask(horse):
+        return horse
+    return horse(mask)
+
+"""May be...
+
+2
+"""
+mask = lambda horse: horse(2)
+horse(mask)
+
+"""Decorator(will takes a fn and return a fn, replace it with another one)"""
+def trace1(fn):
+    """Returns a version of fn that first print the argument before it
+    is called
+    
+    fn - a one argument function
+    """
+    def traced(x):
+        print('Calling', fn, 'on the argument', x)
+        return fn(x)
+    return traced
+
+@trace1 # equal to square = trace1(square)
+def square(x):
+    return x * x
+
+"""Intersting past exam"""
+def prefix_digits(n, cond):
+    """Return the largest prefix of positive n for which cond returns true
+    for every digit
+    
+    >>> odd = lambda d: d % 2 == 1
+    >>> prefix_digits(94720, odd)
+    9
+    >>> prefix_digits(919321, odd)
+    9193
+    >>> prefix_digits(2025, odd)
+    0
+    >>> prefix_digits(20252025, lambda d: d < 4)
+    202
+    """
+    # lambda: turn the two parameter function into one parameter one
+    return process(n, lambda k: all_digits(k, cond))
+
+def process(n, check):
+    """Iterates every prefix of n and returns the largest prefix checked
+    
+    n - a positive number
+    check - a function takes n and checks the pass
+
+    >>> process(2025, lambda x: x < 2000)
+    202
+    >>> process(2025, lambda x: x == 6)
+    0
+    """
+    while n:
+        if check(n):
+            return n
+        n = n // 10
+    return 0    
+
+def all_digits(n, cond):
+    """Tests if every digit of n fits the condition"""
+    while n:
+        if not cond(n % 10):
+            return False
+        n = n // 10
+    return True
+
