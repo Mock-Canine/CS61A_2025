@@ -79,6 +79,7 @@ def multiple(a, b):
     >>> multiple(6, 12)
     12
     """
+    """Bad codes
     max_factor = find_largest_factor(a, b)
     return max_factor * a // max_factor * b // max_factor
 
@@ -89,6 +90,12 @@ def find_largest_factor(a, b):
             factor = i
         i += 1
     return factor
+    """
+    n = 1
+    while True:
+        if n % a == 0 and n % b == 0:
+            return n
+        n += 1
         
 
 

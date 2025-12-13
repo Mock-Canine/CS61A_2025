@@ -93,7 +93,7 @@ def average(x, y):
 
 
 """Funciton as return value, the concept of function closure"""
-def square(x):
+def square1(x):
     return x * x
 
 def successor(x):
@@ -104,7 +104,32 @@ def compose1(f, g):
         return f(g(x))
     return h
 
+"""Inverse function"""
+def inverse(f):
+    """Returns the g(y) of f that f(x) = y
+    
+    f - one parameter function
+    >>> sqrt = inverse(square1)
+    >>> sqrt(16)
+    4
+    """
+    def inverse_of_y(y):
+        def is_inverse_of_y(x):
+            return f(x) == y
+        return search(is_inverse_of_y)
+    return inverse_of_y
 
+def search(f):
+    """Returns the x from 1 that f(x) = y
+    
+    y - a number with in the range of f
+    f - a one parameter predicate function 
+    """
+    x = 1
+    while True:
+        if f(x):
+            return x
+        x += 1
 """Newton's god damn method
 
 calculate the sqrt of N -> x = sqrt(N) -> the answer of the equation
@@ -273,4 +298,5 @@ def all_digits(n, cond):
             return False
         n = n // 10
     return True
+
 
