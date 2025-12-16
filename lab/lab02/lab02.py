@@ -126,15 +126,10 @@ def cycle(f1, f2, f3):
     >>> do_two_cycles(1)
     19
     """
-    def process(n):
-        f, i = lambda x: x, 1
-        while i <= n:
-            if i % 3 == 1:
-                f = lambda x: f1(f(x))
-            elif i % 3 == 2:
-                f = lambda x: f2(f(x))
-            else:
-                f = lambda x: f3(f(x))    
-            i += 1
-        return f
-    return process
+    def g(n):
+        def h(x):
+            if n == 0:
+                return x
+            return cycle(f2, f3, f1)(n - 1)(f1(x))
+        return h
+    return g

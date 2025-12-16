@@ -299,4 +299,25 @@ def all_digits(n, cond):
         n = n // 10
     return True
 
+def prefix_digits1(n, cond):
+    """
+    >>> odd = lambda d: d % 2 == 1
+    >>> prefix_digits1(94720, odd)
+    9
+    >>> prefix_digits1(919321, odd)
+    9193
+    >>> prefix_digits1(2025, odd)
+    0
+    >>> prefix_digits1(20252025, lambda d: d < 4)
+    202
+    """
+    k = 0
+    while n >= 10 ** k:
+        if cond(n // (10 ** k) % 10):
+            k += 1
+        else:
+            n = n // (10 ** (k + 1))
+            k = 0
+    return n
+
 
