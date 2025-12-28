@@ -1,3 +1,6 @@
+"""One way to think of base cases is WAHT recursive calls lead to these cases and what the values of base cases mean.
+By the way, i think we should also think of the corner cases of user input.
+Tightest base cases->simple enough to deal with immediately"""
 """Find perfect numbers"""
 from operator import add
 def perfect(n):
@@ -62,6 +65,10 @@ from [2, 1]), so i get multiple possibilities in each turn.
 """Recursion + Lists"""
 def sums(n: int) -> list[list[int]]:
     """
+    >>> sums(1)
+    [[1]]
+    >>> sums(2)
+    [[1, 1], [2]]
     >>> sums(3)
     [[1, 1, 1], [1, 2], [2, 1], [3]]
     """
@@ -71,12 +78,27 @@ def sums(n: int) -> list[list[int]]:
         result = result + [[first] + rest for rest in sums(n - first)]
     return result + [[n]]
     """
-    """Cryptic, just skip"""
+    """Cryptic, just write the code above and then try to turn it into this"""
     return [[first] + rest for first in range(1, n) for rest in sums(n - first)] + [[n]]
 
 """Park example"""
+def count_park(n):
+    """Count the ways to park cars and motorcycles in n adjacent spots.
+    
+    >>> count_park(1)
+    2
+    >>> count_park(2)
+    5
+    """
+    if n < 0:
+        return 0
+    elif n == 0:
+        return 1
+    else:
+        return count_park(n - 1) + count_park(n - 1) + count_park(n - 2)
+
 def park(n):
-    """See slides of 12-Container of 2025Fall"""
+    """See slides of 12-Container of 2025Fall, think of the COUNT version if struggling"""
     """Return the ways to park cars and motorcycles in n adjacent spots.
     >>> park(1)
     ['%', '.']
@@ -101,4 +123,65 @@ def index(keys, values, match):
     {7: [35, 42, 49], 9: [36, 45], 11: [33, 44]}
     """
     return {k: [v for v in values if match(k, v)] for k in keys}
+
+"""Building lists with Append"""
+def sums(n, m):
+    """Return lists that sum to N containing positive numbers up to M that have no adjacent repeats, for N > 0 and M > 0.
+    >>> sums(3, 3)
+    [[1, 2], [2, 1], [3]]
+    >>> sums(2, 1)
+    []
+    >>> sums(1, 1)
+    [[1]]
+    >>> sums(2, 3)
+    [[2]]
+    >>> sums(5, 2)
+    [[2, 1, 2]]
+    >>> sums(5, 3)
+    [[1, 3, 1], [2, 1, 2], [2, 3], [3, 2]]
+    """
+    if n == 0:
+        return [[]]
+    elif n < 0:
+        return []
+    else:
+        result = []
+        for first in range(1, m+1):
+            result = result + [[first] + rest for rest in sums(n-first, m) if not rest or first != rest[0]]   
+        return result
+
+"""Representation - Slides21"""
+def make_change(amount, coins):
+    """Return a list of coins that sum to amount, preferring the smallest coins available and placing the smallest coins first in the returned list"""
+    if amount < 0 or (amount > 0 and not coins):
+        return None
+    elif amount == 0:
+        return []
+    coin_min = min(coins)
+    coins_rm = remove(coins, coin_min)
+    """
+    use_min = make_change(amount - coin_min, coins_rm)
+    use_min_n = make_change(amount, coins_rm)
+    if use_min is not None:
+        return [coin_min] + use_min
+    elif use_min_n is not None:
+        return use_min_n
+    return None
+    """
+    use_min = make_change(amount - coin_min, coins_rm)
+    if use_min is not None:
+        return [coin_min] + use_min
+    return make_change(amount, coins_rm)
+
+
+def remove(dictionary, key):
+    assert dictionary, 'Dictionary should not be empty'
+    assert key in dictionary.keys(), 'Invalid key'
+    new_dict = dict(dictionary)
+    new_dict[key] -= 1
+    if new_dict[key] == 0:
+        new_dict.pop(key)
+    return new_dict
+
+
 

@@ -226,3 +226,26 @@ def count_dollars_upward(total):
         with_dollar_bill = constrained_count(total - smallest_bill, smallest_bill)
         return without_dollar_bill + with_dollar_bill
     return constrained_count(total, 1)
+
+"""sp-18-mt2
+
+Damn! order issue has been automatically solved. Whenever you get stuck and can not come up with a solution, choose a simple example and solve it by hand, i think that will be helpful.
+"""
+def combo(a, b):
+    """Return the smallest integer with all of the digits of a and b (in order)
+
+    >>> combo(531, 432):
+    45312
+    >>> combo(531, 4321):
+    45321
+    >>> combo(1234, 9123):
+    91234
+    >>> combo(0, 321):
+    321
+    """
+    if not a or not b:
+        return a + b
+    elif a % 10 == b % 10:
+        return combo(a // 10, b // 10) * 10 + a % 10
+    return min(combo(a // 10, b) * 10 + a % 10, combo(a, b // 10) * 10 + b % 10)
+
